@@ -1,0 +1,18 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<ordesignerObjectsDiagram dslVersion="1.0.0.0" absoluteBounds="0, 0, 11, 8.5" name="GAB2B_Bascula">
+  <DataContextMoniker Name="/GAB2B_BasculaDataContext" />
+  <nestedChildShapes>
+    <classShape Id="8044403a-5072-4015-919f-2abbe159ca28" isExpanded="false" absoluteBounds="0.75, 1.25, 2, 0.45">
+      <DataClassMoniker Name="/GAB2B_BasculaDataContext/basculaRegistro" />
+      <nestedChildShapes>
+        <elementListCompartment Id="668d1d1a-3466-4554-b8c0-d35580e1728c" absoluteBounds="0.76500000000000012, 1.71, 1.9700000000000002, 1.2108968098958333" name="DataPropertiesCompartment" titleTextColor="Black" itemTextColor="Black" />
+      </nestedChildShapes>
+    </classShape>
+    <classShape Id="b3f7dba0-8933-478c-b224-86f248090458" isExpanded="false" absoluteBounds="0.75, 0.75, 2, 0.45">
+      <DataClassMoniker Name="/GAB2B_BasculaDataContext/basculaReporte" />
+      <nestedChildShapes>
+        <elementListCompartment Id="ea237522-1a71-498c-82ab-d4cc76122bc1" absoluteBounds="0.765, 1.21, 1.9700000000000002, 1.7878011067708335" name="DataPropertiesCompartment" titleTextColor="Black" itemTextColor="Black" />
+      </nestedChildShapes>
+    </classShape>
+  </nestedChildShapes>
+</ordesignerObjectsDiagram>
