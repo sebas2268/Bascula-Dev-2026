@@ -748,12 +748,14 @@ namespace WindowsFormsApplication1
         {
             try
             {
+                //TODO
                 //bascula de la planta
-                //var a = accion.Replace("\r\n", "|").Replace("\n", "|").Replace("\r", "|");
+                var a = accion.Replace("\r\n", "|").Replace("\n", "|").Replace("\r", "|");
                 //var b = a.Split(new char[] { '|' });
 
+                //TODO
                 //bascula de pruebas arduino
-                var a = accion.Replace("\r\n", "|").Replace("\n", "|").Replace("\r", "|");
+                //var a = accion.Replace("\r\n", "|").Replace("\n", "|").Replace("\r", "|");
                 //var b = a.Split(new char[] { '|' });
 
                 //bascula empaque
@@ -854,6 +856,8 @@ namespace WindowsFormsApplication1
                 a = a.Replace("KG", "|");
                 a = a.Replace("kg", "|");
                 a = a.Replace("Kg", "|");
+
+                //TODO
                 var b = a.Split(new char[] { '|' });
 
                 if (b.Count() > 2)
