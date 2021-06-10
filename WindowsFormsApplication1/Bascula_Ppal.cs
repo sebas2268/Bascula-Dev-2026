@@ -377,11 +377,155 @@ namespace WindowsFormsApplication1
             if (flagOrder && pesoBascula > 0)
             {
                 numeroOrden = txt_numeroOrden.Text;
-                operacion_IU = "X";
+                operacion_IU = "I";
 
-                GUARDAR_PESO_SAP(operacion_IU, numeroOrden, out mensaje, out codigo, out idPeticion);
+                GUARDAR_PESO_REFERENCIA_SAP(operacion_IU, numeroOrden, out mensaje, out codigo, out idPeticion);
                 labelEstadosUsuario.Text = "Mensaje SAP: " + mensaje + ", código: " + codigo + ", id petición: " + idPeticion;
             }
+        }
+
+        public void GUARDAR_PESO_REFERENCIA_SAP(string operacion_IU, string numeroOrden, out string mensaje, out string codigo, out string idPeticion)
+        {
+
+            string path = @"c:\AplicacionBascula\";
+            string line;
+            int counter = 1;
+            string SAP_usuarioSAP = "";
+            string SAP_direccionIP = "";
+            string SAP_operacionWeb = "";
+            string SAP_AppPeticion = "";
+            string SAP_idBascula = "";
+            string SAP_centro = "";
+            string SAP_usuarioLogin = "";
+            string SAP_contraseña = "";
+
+            try
+            {
+                System.IO.StreamReader file = new System.IO.StreamReader(path + "configuracionSAP.txt");
+
+                while ((line = file.ReadLine()) != null)
+                {
+                    switch (counter)
+                    {
+                        case 1:
+                            SAP_usuarioSAP = line;
+                            break;
+                        case 2:
+                            SAP_direccionIP = line;
+                            break;
+                        case 3:
+                            SAP_operacionWeb = line;
+                            break;
+                        case 4:
+                            SAP_AppPeticion = line;
+                            break;
+                        case 5:
+                            SAP_idBascula = line;
+                            break;
+                        case 6:
+                            SAP_centro = line;
+                            break;
+                        case 7:
+                            SAP_usuarioLogin = line;
+                            break;
+                        case 8:
+                            SAP_contraseña = line;
+                            break;
+                    }
+                    counter++;
+                }
+                file.Close();
+            }
+            catch (Exception ex)
+            {
+                labelEstadosUsuario.Text = ex.Message;
+            }
+
+            
+            PesoReferenciaOrden.enviarPesoOrdenRequest WS_request = new PesoReferenciaOrden.enviarPesoOrdenRequest();
+            PesoReferenciaOrden.Auditoria Auditoria = new PesoReferenciaOrden.Auditoria();
+            PesoReferenciaOrden.BasculaOrden bascula = new PesoReferenciaOrden.BasculaOrden();
+            PesoReferenciaOrden.wsPesoBasculaOrden_OutClient consumoWS = new PesoReferenciaOrden.wsPesoBasculaOrden_OutClient();
+
+            // agrego los datos de credenciales
+            consumoWS.ClientCredentials.UserName.UserName = SAP_usuarioLogin;
+            consumoWS.ClientCredentials.UserName.Password = SAP_contraseña;
+
+            using (OperationContextScope scope = new OperationContextScope(consumoWS.InnerChannel))
+            {
+                var httpRequestProperty = new HttpRequestMessageProperty();
+                httpRequestProperty.Headers[System.Net.HttpRequestHeader.Authorization] = "Basic " +
+                             Convert.ToBase64String(Encoding.ASCII.GetBytes(consumoWS.ClientCredentials.UserName.UserName + ":" +
+                             consumoWS.ClientCredentials.UserName.Password));
+                OperationContext.Current.OutgoingMessageProperties[HttpRequestMessageProperty.Name] = httpRequestProperty;
+
+
+                //// llenar datos de auditoria
+                Auditoria.idPeticion = 1;
+                Auditoria.usuario = SAP_usuarioSAP;
+                Auditoria.direccionIp = SAP_direccionIP;
+                Auditoria.fechaHoraPeticion = DateTime.Now.Date;
+                Auditoria.operacionWeb = SAP_operacionWeb;
+                Auditoria.aplicativoPeticion = numeroOrden;
+
+                //Auditoria.aplicativoPeticion = SAP_AppPeticion;
+
+                ////parametros por enviar
+                bascula.bascula = SAP_idBascula;
+                bascula.centro = SAP_centro;
+                bascula.usuario_login = SAP_usuarioSAP;
+
+                //TODO
+                bascula.peso = "30";
+                //bascula.peso = pesoBasculaSAP;
+                bascula.operacion = operacion_IU;
+
+                //// adicionar informacion al Request
+                WS_request.auditoria = Auditoria;
+                WS_request.parametros = bascula;
+                WS_request.auditoria.usuario = SAP_usuarioSAP;
+
+                //// ejecutar metodo enviar ////
+                var request = consumoWS.enviarPeso(WS_request);
+                mensaje = request.mensaje.mensaje;
+                codigo = request.mensaje.codigo;
+                idPeticion = request.mensaje.IdPeticion;
+            }
+
+            try
+            {
+                GAB2B_BasculaDataContext bd_bascula = new GAB2B_BasculaDataContext();
+                basculaReporte basculaReporte = new basculaReporte();
+
+                //Consultamos la ip del equipo 
+                IPHostEntry host;
+                string localIP = "";
+                host = Dns.GetHostEntry(Dns.GetHostName());
+                foreach (IPAddress ip in host.AddressList)
+                {
+                    if (ip.AddressFamily.ToString() == "InterNetwork")
+                    {
+                        localIP = ip.ToString();
+                    }
+                }
+
+                basculaReporte.idBascula = SAP_idBascula;
+                basculaReporte.centro = SAP_centro;
+                basculaReporte.fecha = DateTime.Now;
+                basculaReporte.operacionWeb = operacion_IU + codigo;
+                basculaReporte.peso = pesoBasculaSAP;
+                basculaReporte.ipPC = localIP;
+                basculaReporte.nombrePC = System.Windows.Forms.SystemInformation.ComputerName;
+
+                bd_bascula.basculaReporte.InsertOnSubmit(basculaReporte);
+                bd_bascula.SubmitChanges();
+
+            }
+            catch (Exception ex)
+            {
+                labelEstadosUsuario.Text = ex.Message;
+            }
+
         }
 
         public void GUARDAR_PESO_SAP(string operacion_IU, string numeroOrden, out string mensaje, out string codigo, out string idPeticion)
@@ -445,7 +589,6 @@ namespace WindowsFormsApplication1
             WS_bascula.enviarPesoRequest WS_request = new WS_bascula.enviarPesoRequest();
             WS_bascula.Auditoria Auditoria = new WS_bascula.Auditoria();
             WS_bascula.Bascula bascula = new WS_bascula.Bascula();
-            
 
             // agrego los datos de credenciales
             consumoWS.ClientCredentials.UserName.UserName = SAP_usuarioLogin;
