@@ -19,10 +19,10 @@
     <ServiceContractMappings />
   </ClientOptions>
   <MetadataSources>
-    <MetadataSource Address="http://alpoprd.grupoalumina.com.co:50000/dir/wsdl?p=ic/b247e48367a43737b0bda499ef714ed4" Protocol="http" SourceId="1" />
+    <MetadataSource Address="http://alpodev.grupoalumina.com.co:50000/dir/wsdl?p=ic/b247e48367a43737b0bda499ef714ed4" Protocol="http" SourceId="1" />
   </MetadataSources>
   <Metadata>
-    <MetadataFile FileName="wsPesoBascula_Out.wsdl" MetadataType="Wsdl" ID="af29c75e-8c98-4e6f-aeb5-d1a2bae4b381" SourceId="1" SourceUrl="http://alpoprd.grupoalumina.com.co:50000/dir/wsdl?p=ic/b247e48367a43737b0bda499ef714ed4" />
+    <MetadataFile FileName="wsPesoBascula_Out.wsdl" MetadataType="Wsdl" ID="af29c75e-8c98-4e6f-aeb5-d1a2bae4b381" SourceId="1" SourceUrl="http://alpodev.grupoalumina.com.co:50000/dir/wsdl?p=ic/b247e48367a43737b0bda499ef714ed4" />
   </Metadata>
   <Extensions>
     <ExtensionFile FileName="configuration91.svcinfo" Name="configuration91.svcinfo" />

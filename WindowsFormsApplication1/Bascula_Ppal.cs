@@ -372,6 +372,8 @@ namespace WindowsFormsApplication1
                 flagOrder = false;
             }
 
+            //TODO
+            pesoBascula = 50;
             if (flagOrder && pesoBascula > 0)
             {
                 numeroOrden = txt_numeroOrden.Text;
@@ -443,6 +445,7 @@ namespace WindowsFormsApplication1
             WS_bascula.enviarPesoRequest WS_request = new WS_bascula.enviarPesoRequest();
             WS_bascula.Auditoria Auditoria = new WS_bascula.Auditoria();
             WS_bascula.Bascula bascula = new WS_bascula.Bascula();
+            
 
             // agrego los datos de credenciales
             consumoWS.ClientCredentials.UserName.UserName = SAP_usuarioLogin;
@@ -471,7 +474,10 @@ namespace WindowsFormsApplication1
                 bascula.bascula = SAP_idBascula;
                 bascula.centro = SAP_centro;
                 bascula.usuario_login = SAP_usuarioSAP;
-                bascula.peso = pesoBasculaSAP;
+
+                //TODO
+                bascula.peso = "50";
+                //bascula.peso = pesoBasculaSAP;
                 bascula.operacion = operacion_IU;
 
                 //// adicionar informacion al Request
@@ -660,7 +666,7 @@ namespace WindowsFormsApplication1
             string numeroOrden = "";
 
             //TODO
-            //pesoBascula = 20;
+            pesoBascula = 50;
 
             if (txt_numeroOrden.Text != "" && pesoBascula > 0) {
                 numeroOrden = txt_numeroOrden.Text;
@@ -748,6 +754,19 @@ namespace WindowsFormsApplication1
         {
             try
             {
+                //public static string RemoveSpecialCharacters(this string str)
+                //{
+                //    StringBuilder sb = new StringBuilder();
+                //    foreach (char c in str)
+                //    {
+                //        if ((c >= '0' && c <= '9') || (c >= 'A' && c <= 'Z') || (c >= 'a' && c <= 'z') || c == '.' || c == '_')
+                //        {
+                //            sb.Append(c);
+                //        }
+                //    }
+                //    return sb.ToString();
+                //}
+
                 //TODO
                 //bascula de la planta
                 var a = accion.Replace("\r\n", "|").Replace("\n", "|").Replace("\r", "|");

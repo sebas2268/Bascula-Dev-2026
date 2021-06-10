@@ -222,10 +222,10 @@
   </wsdl:binding>
   <wsdl:service name="wsPesoBascula_OutService">
     <wsdl:port name="HTTP_Port" binding="p1:wsPesoBascula_OutBinding">
-      <address location="http://alpoprd.grupoalumina.com.co:50000/XISOAPAdapter/MessageServlet?senderParty=Legados&amp;senderService=Bascula&amp;receiverParty=&amp;receiverService=&amp;interface=wsPesoBascula_Out&amp;interfaceNamespace=urn%3Aalumina%3Aerp%3App%3Abascula" xmlns="http://schemas.xmlsoap.org/wsdl/soap/" />
+      <address location="http://alpodev.grupoalumina.com.co:50000/XISOAPAdapter/MessageServlet?senderParty=Legados&amp;senderService=Bascula&amp;receiverParty=&amp;receiverService=&amp;interface=wsPesoBascula_Out&amp;interfaceNamespace=urn%3Aalumina%3Aerp%3App%3Abascula" xmlns="http://schemas.xmlsoap.org/wsdl/soap/" />
     </wsdl:port>
     <wsdl:port name="HTTPS_Port" binding="p1:wsPesoBascula_OutBinding">
-      <address location="https://alpoprd.grupoalumina.com.co:50001/XISOAPAdapter/MessageServlet?senderParty=Legados&amp;senderService=Bascula&amp;receiverParty=&amp;receiverService=&amp;interface=wsPesoBascula_Out&amp;interfaceNamespace=urn%3Aalumina%3Aerp%3App%3Abascula" xmlns="http://schemas.xmlsoap.org/wsdl/soap/" />
+      <address location="https://alpodev.grupoalumina.com.co:50001/XISOAPAdapter/MessageServlet?senderParty=Legados&amp;senderService=Bascula&amp;receiverParty=&amp;receiverService=&amp;interface=wsPesoBascula_Out&amp;interfaceNamespace=urn%3Aalumina%3Aerp%3App%3Abascula" xmlns="http://schemas.xmlsoap.org/wsdl/soap/" />
     </wsdl:port>
   </wsdl:service>
 </wsdl:definitions>
