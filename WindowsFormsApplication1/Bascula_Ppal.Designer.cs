@@ -283,13 +283,13 @@
             // version10ToolStripMenuItem
             // 
             this.version10ToolStripMenuItem.Name = "version10ToolStripMenuItem";
-            this.version10ToolStripMenuItem.Size = new System.Drawing.Size(172, 22);
-            this.version10ToolStripMenuItem.Text = "Version S_2.0";
+            this.version10ToolStripMenuItem.Size = new System.Drawing.Size(180, 22);
+            this.version10ToolStripMenuItem.Text = "Version Dev 3.0";
             // 
             // abrirManualDeUsoToolStripMenuItem
             // 
             this.abrirManualDeUsoToolStripMenuItem.Name = "abrirManualDeUsoToolStripMenuItem";
-            this.abrirManualDeUsoToolStripMenuItem.Size = new System.Drawing.Size(172, 22);
+            this.abrirManualDeUsoToolStripMenuItem.Size = new System.Drawing.Size(180, 22);
             this.abrirManualDeUsoToolStripMenuItem.Text = "Manual de usuario";
             this.abrirManualDeUsoToolStripMenuItem.Click += new System.EventHandler(this.abrirManualDeUsoToolStripMenuItem_Click);
             // 
