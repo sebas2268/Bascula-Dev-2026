@@ -440,12 +440,12 @@ namespace WindowsFormsApplication1
             {
                 labelEstadosUsuario.Text = ex.Message;
             }
-
             
             PesoReferenciaOrden.enviarPesoOrdenRequest WS_request = new PesoReferenciaOrden.enviarPesoOrdenRequest();
             PesoReferenciaOrden.Auditoria Auditoria = new PesoReferenciaOrden.Auditoria();
-            PesoReferenciaOrden.BasculaOrden bascula = new PesoReferenciaOrden.BasculaOrden();
+            PesoReferenciaOrden.BasculaOrden basculaOrden = new PesoReferenciaOrden.BasculaOrden();
             PesoReferenciaOrden.wsPesoBasculaOrden_OutClient consumoWS = new PesoReferenciaOrden.wsPesoBasculaOrden_OutClient();
+
 
             // agrego los datos de credenciales
             consumoWS.ClientCredentials.UserName.UserName = SAP_usuarioLogin;
@@ -466,29 +466,38 @@ namespace WindowsFormsApplication1
                 Auditoria.direccionIp = SAP_direccionIP;
                 Auditoria.fechaHoraPeticion = DateTime.Now.Date;
                 Auditoria.operacionWeb = SAP_operacionWeb;
-                Auditoria.aplicativoPeticion = numeroOrden;
+                Auditoria.aplicativoPeticion = "idBascula " + SAP_idBascula;
 
-                //Auditoria.aplicativoPeticion = SAP_AppPeticion;
+                ////parametros
+                basculaOrden.orden_Interna = numeroOrden;
+                basculaOrden.centro = SAP_centro;
+                basculaOrden.usuario_login = SAP_usuarioSAP;
 
-                ////parametros por enviar
-                bascula.bascula = SAP_idBascula;
-                bascula.centro = SAP_centro;
-                bascula.usuario_login = SAP_usuarioSAP;
-
-                //TODO
-                bascula.peso = "30";
+                basculaOrden.peso = "30";   //TODO
                 //bascula.peso = pesoBasculaSAP;
-                bascula.operacion = operacion_IU;
+                basculaOrden.bascula = SAP_idBascula;
+                basculaOrden.operacion = operacion_IU;
+
 
                 //// adicionar informacion al Request
                 WS_request.auditoria = Auditoria;
-                WS_request.parametros = bascula;
+                WS_request.parametros = basculaOrden;
                 WS_request.auditoria.usuario = SAP_usuarioSAP;
 
                 //// ejecutar metodo enviar ////
                 var request = consumoWS.enviarPeso(WS_request);
                 mensaje = request.mensaje.mensaje;
                 codigo = request.mensaje.codigo;
+
+                if (codigo == "0001")
+                {
+                    mensaje = "La orden número: " + numeroOrden + ", ya tiene un valor de peso de referencia para el centro: " + SAP_centro;
+                }
+
+                if (codigo == "0004")
+                {
+                    mensaje = "Error ingresando el dato en la base de datos de SAP";
+                }
                 idPeticion = request.mensaje.IdPeticion;
             }
 
