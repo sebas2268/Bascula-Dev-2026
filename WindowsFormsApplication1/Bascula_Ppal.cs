@@ -373,7 +373,7 @@ namespace WindowsFormsApplication1
             }
 
             //TODO
-            pesoBascula = 50;
+            //pesoBascula = 60;
             if (flagOrder && pesoBascula > 0)
             {
                 numeroOrden = txt_numeroOrden.Text;
@@ -473,8 +473,8 @@ namespace WindowsFormsApplication1
                 basculaOrden.centro = SAP_centro;
                 basculaOrden.usuario_login = SAP_usuarioSAP;
 
-                basculaOrden.peso = "30";   //TODO
-                //bascula.peso = pesoBasculaSAP;
+                //basculaOrden.peso = "60";   //TODO
+                basculaOrden.peso = pesoBasculaSAP;
                 basculaOrden.bascula = SAP_idBascula;
                 basculaOrden.operacion = operacion_IU;
 
@@ -628,8 +628,8 @@ namespace WindowsFormsApplication1
                 bascula.usuario_login = SAP_usuarioSAP;
 
                 //TODO
-                bascula.peso = "50";
-                //bascula.peso = pesoBasculaSAP;
+                //bascula.peso = "60";
+                bascula.peso = pesoBasculaSAP;
                 bascula.operacion = operacion_IU;
 
                 //// adicionar informacion al Request
@@ -818,7 +818,7 @@ namespace WindowsFormsApplication1
             string numeroOrden = "";
 
             //TODO
-            pesoBascula = 50;
+            //pesoBascula = 60;
 
             if (txt_numeroOrden.Text != "" && pesoBascula > 0) {
                 numeroOrden = txt_numeroOrden.Text;
