@@ -353,9 +353,9 @@ namespace WindowsFormsApplication1
                 labelEstadosUsuario.Text = $"Por favor verificar el número de la orden";
                 return;
             }
-            else if (txt_numeroOrden.Text.Length != 8)
+            else if (txt_numeroOrden.Text.Length != 8 && txt_numeroOrden.Text.Length != 9)
             {
-                labelEstadosUsuario.Text = $"La orden {txt_numeroOrden.Text} debe tener 8 digitos.";
+                labelEstadosUsuario.Text = $"La orden {txt_numeroOrden.Text} debe tener 8 o 9 digitos.";
                 return;
             }
 

@@ -616,7 +616,7 @@
             // 
             this.txt_numeroOrden.Font = new System.Drawing.Font("Microsoft Sans Serif", 14.25F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.txt_numeroOrden.Location = new System.Drawing.Point(237, 468);
-            this.txt_numeroOrden.MaxLength = 8;
+            this.txt_numeroOrden.MaxLength = 9;
             this.txt_numeroOrden.Name = "txt_numeroOrden";
             this.txt_numeroOrden.Size = new System.Drawing.Size(376, 29);
             this.txt_numeroOrden.TabIndex = 87;
