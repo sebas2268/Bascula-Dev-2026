@@ -121,6 +121,7 @@
     <EmbeddedResource Include="ConfiguracionSAP.resx">
       <DependentUpon>ConfiguracionSAP.cs</DependentUpon>
     </EmbeddedResource>
+    <None Include="App.config.TEST" />
     <None Include="GAB2B_Bascula.dbml.layout">
       <DependentUpon>GAB2B_Bascula.dbml</DependentUpon>
     </None>

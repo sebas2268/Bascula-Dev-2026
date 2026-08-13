@@ -1,44 +1,43 @@
 <?xml version="1.0" encoding="utf-8"?>
 <configuration>
-    <configSections>
-    </configSections>
-    <connectionStrings>
-        <!-- PRODUCTION Database Connection -->
-        <add name="WindowsFormsApplication1.Properties.Settings.bd_plcConnectionString" connectionString="Data Source=GAB2B\MSSQLSERVER32;Initial Catalog=bd_plc;Persist Security Info=True;User ID=plc_admin;Password=plc2015" providerName="System.Data.SqlClient"/>
-    </connectionStrings>
-    <startup>
-        <supportedRuntime version="v4.0" sku=".NETFramework,Version=v4.8"/>
-    </startup>
-    <system.serviceModel>
-        <bindings>
-            <basicHttpBinding>
-                <binding name="wsPesoBascula_OutBinding"/>
-                <binding name="wsPesoBascula_OutBinding1">
-                    <security mode="Transport"/>
-                </binding>
-                <binding name="wsPesoBasculaOrden_OutBinding"/>
-                <binding name="wsPesoBasculaOrden_OutBinding1">
-                    <security mode="Transport"/>
-                </binding>
-            </basicHttpBinding>
-        </bindings>
-		<!-- PRODUCTION SAP Endpoints -->
+	<configSections>
+	</configSections>
+	<connectionStrings>
+		<add name="WindowsFormsApplication1.Properties.Settings.bd_plcConnectionString" connectionString="Data Source=GAB2B\MSSQLSERVER32;Initial Catalog=bd_plc;Persist Security Info=True;User ID=plc_admin;Password=plc2015" providerName="System.Data.SqlClient"/>
+	</connectionStrings>
+	<startup>
+		<supportedRuntime version="v4.0" sku=".NETFramework,Version=v4.8"/>
+	</startup>
+	<system.serviceModel>
+		<bindings>
+			<basicHttpBinding>
+				<binding name="wsPesoBascula_OutBinding"/>
+				<binding name="wsPesoBascula_OutBinding1">
+					<security mode="Transport"/>
+				</binding>
+				<binding name="wsPesoBasculaOrden_OutBinding"/>
+				<binding name="wsPesoBasculaOrden_OutBinding1">
+					<security mode="Transport"/>
+				</binding>
+			</basicHttpBinding>
+		</bindings>
 		<client>
 			<endpoint address="http://alpoprd.grupoalumina.com.co:50000/XISOAPAdapter/MessageServlet?senderParty=Legados&amp;senderService=Bascula&amp;receiverParty=&amp;receiverService=&amp;interface=wsPesoBascula_Out&amp;interfaceNamespace=urn%3Aalumina%3Aerp%3App%3Abascula" binding="basicHttpBinding" bindingConfiguration="wsPesoBascula_OutBinding" contract="WS_bascula.wsPesoBascula_Out" name="HTTP_Port"/>
 			<endpoint address="http://alpoprd.grupoalumina.com.co:50000/XISOAPAdapter/MessageServlet?senderParty=Legados&amp;senderService=Bascula&amp;receiverParty=&amp;receiverService=&amp;interface=wsPesoBasculaOrden_Out&amp;interfaceNamespace=urn%3Aalumina%3Aerp%3App%3Abascula" binding="basicHttpBinding" bindingConfiguration="wsPesoBasculaOrden_OutBinding" contract="PesoReferenciaOrden.wsPesoBasculaOrden_Out" name="HTTP_Port"/>
 		</client>
 
-		<!-- TEST/DEV Endpoints (commented out for production)
-        <client>
-            <endpoint address="http://alpodev.grupoalumina.com.co:50000/XISOAPAdapter/MessageServlet?senderParty=Legados&amp;senderService=Bascula&amp;receiverParty=&amp;receiverService=&amp;interface=wsPesoBascula_Out&amp;interfaceNamespace=urn%3Aalumina%3Aerp%3App%3Abascula"
+
+		<!--<client>
+            <endpoint address="http://alpoprd.grupoalumina.com.co:50000/XISOAPAdapter/MessageServlet?senderParty=Legados&amp;senderService=Bascula&amp;receiverParty=&amp;receiverService=&amp;interface=wsPesoBascula_Out&amp;interfaceNamespace=urn%3Aalumina%3Aerp%3App%3Abascula"
                 binding="basicHttpBinding" bindingConfiguration="wsPesoBascula_OutBinding"
                 contract="WS_bascula.wsPesoBascula_Out" name="HTTP_Port" />
-            <endpoint address="http://alpodev.grupoalumina.com.co:50000/XISOAPAdapter/MessageServlet?senderParty=Legados&amp;senderService=Bascula&amp;receiverParty=&amp;receiverService=&amp;interface=wsPesoBasculaOrden_Out&amp;interfaceNamespace=urn%3Aalumina%3Aerp%3App%3Abascula"
+            <endpoint address="http://alpoprd.grupoalumina.com.co:50000/XISOAPAdapter/MessageServlet?senderParty=Legados&amp;senderService=Bascula&amp;receiverParty=&amp;receiverService=&amp;interface=wsPesoBasculaOrden_Out&amp;interfaceNamespace=urn%3Aalumina%3Aerp%3App%3Abascula"
                 binding="basicHttpBinding" bindingConfiguration="wsPesoBasculaOrden_OutBinding"
                 contract="PesoReferenciaOrden.wsPesoBasculaOrden_Out" name="HTTP_Port1" />
-            <endpoint address="https://alpodev.grupoalumina.com.co:50001/XISOAPAdapter/MessageServlet?senderParty=Legados&amp;senderService=Bascula&amp;receiverParty=&amp;receiverService=&amp;interface=wsPesoBasculaOrden_Out&amp;interfaceNamespace=urn%3Aalumina%3Aerp%3App%3Abascula"
+            <endpoint address="https://alpoprd.grupoalumina.com.co:50001/XISOAPAdapter/MessageServlet?senderParty=Legados&amp;senderService=Bascula&amp;receiverParty=&amp;receiverService=&amp;interface=wsPesoBasculaOrden_Out&amp;interfaceNamespace=urn%3Aalumina%3Aerp%3App%3Abascula"
                 binding="basicHttpBinding" bindingConfiguration="wsPesoBasculaOrden_OutBinding1"
                 contract="PesoReferenciaOrden.wsPesoBasculaOrden_Out" name="HTTPS_Port" />
         </client>-->
-    </system.serviceModel>
+	</system.serviceModel>
 </configuration>
+
