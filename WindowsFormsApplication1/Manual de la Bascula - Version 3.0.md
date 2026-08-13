@@ -1,7 +1,7 @@
 # MANUAL DE USO
 ## PROCESO APLICACIÓN DE LA BÁSCULA
 
-**VERSIÓN:** 3.0 DEV
+**VERSIÓN:** 4.0 DEV
 **FECHA:** 2026-08-12
 
 ---
@@ -241,7 +241,7 @@ A continuación se nos abrirá la ventana donde nos solicitará:
 
 ## Notas finales
 
-- Este manual corresponde a la **versión 3.0 DEV** de la aplicación de báscula
+- Este manual corresponde a la **versión 4.0 DEV** de la aplicación de báscula
 - Para soporte técnico, contacte al administrador del sistema
 - Mantenga actualizada la configuración del SAP y del puerto serial
 - Realice pruebas periódicas de conectividad
@@ -249,5 +249,5 @@ A continuación se nos abrirá la ventana donde nos solicitará:
 ---
 
 **Documento generado:** 2026-08-12
-**Versión de la aplicación:** 3.0 DEV
+**Versión de la aplicación:** 4.0 DEV
 **Empresa:** Alumina
