@@ -105,7 +105,6 @@ namespace WindowsFormsApplication1
                 cboPuertos.Items.Clear();
                 cboPuertos.Text = "                   ";
                 btnConectar.Enabled = false;
-                //btnEnviarDatos.Enabled = false;
             }
         }
 

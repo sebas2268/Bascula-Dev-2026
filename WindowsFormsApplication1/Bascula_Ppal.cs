@@ -1,23 +1,18 @@
 using System;
-using System.Collections.Generic;
-using System.ComponentModel;
-using System.Data;
+using System.Diagnostics;
 using System.Drawing;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
-using System.Windows.Forms;
-using System.Net;
 using System.IO;
 using System.IO.Ports;
-using System.Security.Principal;
-using System.Threading;
-using System.Data.Odbc;
-using System.Diagnostics;
+using System.Linq;
+using System.Net;
+using System.Net.NetworkInformation;
 using System.Runtime.InteropServices;
+using System.Security.Principal;
 using System.ServiceModel;
 using System.ServiceModel.Channels;
-using System.Net.NetworkInformation;
+using System.Text;
+using System.Threading;
+using System.Windows.Forms;
 
 namespace WindowsFormsApplication1
 {
@@ -178,165 +173,6 @@ namespace WindowsFormsApplication1
                 get { return System.Environment.OSVersion.Version.Major >= 5; }
             }
         }
-        /*public void guardar()
-        {
-            labelEstadosUsuario.Text = "";
-            pesoBasculaAnterior = pesoBascula;
-            lblPesoAnterior.Text = Convert.ToString("Peso anterior: " + pesoBascula + " Kg");
-            string path = @"c:\AplicacionBascula\";
-            string cmdTexto = "";
-            string server = "";
-            string user = "";
-            string pass = "";
-
-            int counter = 0;
-            string line;
-
-            System.IO.StreamReader file = new System.IO.StreamReader(path + "credencialesAplicacionBascula.txt");
-            while ((line = file.ReadLine()) != null)
-            {
-                switch (counter)
-                {
-                    case 0:
-                        server = line;
-                        break;
-
-                    case 1:
-                        lblUsuario.Text = line;
-                        user = line;
-                        break;
-
-                    case 2:
-                        pass = line;
-                        break;
-                }
-                counter++;
-            }
-            file.Close();
-
-            OdbcConnection conexionBDODBC = new OdbcConnection("dsn=" + server + ";UID = " + user + ";PWD = " + pass);
-
-            try
-            {
-                conexionBDODBC.Open();
-                box_sap_ok.Visible = true;
-                box_sap_bad.Visible = false;
-            }
-            catch
-            {
-                box_sap_ok.Visible = false;
-                box_sap_bad.Visible = true;
-            }
-
-            try
-            {
-                OdbcCommand cmd = conexionBDODBC.CreateCommand();
-                DataSet ds = new DataSet();
-
-                //PASO1: Validar si ya está el registro en SAP
-                OdbcDataAdapter da = new OdbcDataAdapter("SELECT * FROM produccion.usba_usubasc WHERE usbac_usuario = '" + lblUsuario.Text + "'", conexionBDODBC);
-                da.Fill(ds);
-
-                DataTable dt = new DataTable();
-                dt = ds.Tables[0];
-
-                switch (estado)
-                {
-                    //Estado = 0, permite insert y update 
-                    case '0':
-                        if (dt.Rows.Count == 0)
-                        {
-                            totalCajas = totalCajas + 1;
-                            lblcajas.Text = totalCajas.ToString();
-                            
-                            cmd.CommandText = "INSERT INTO produccion.usba_usubasc (usbac_usuario, usbac_kilos) VALUES ('" + lblUsuario.Text + "','" + pesoBasculaSAP + "' )";
-                            cmdTexto = cmd.CommandText;
-                        }
-                        else
-                        {
-                            //cmd.CommandText = "UPDATE produccion.usba_usubasc SET usbac_kilos = " + pesoBasculaSAP + " WHERE usbac_usuario = '" + lblUsuario.Text + "'";
-                            cmd.CommandText = "UPDATE produccion.usba_usubasc SET usbac_kilos = '" + pesoBasculaSAP + "' WHERE usbac_usuario = '" + lblUsuario.Text + "'";
-                            cmdTexto = cmd.CommandText;
-                        }
-                        cmd.ExecuteReader();
-                        estado = '1';
-                        break;
-
-                    //Estado = 1, solo permite update (para garantizar el ciclo de pesado de cajas)
-                    case '1':
-                        if (dt.Rows.Count > 0)
-                        {
-                            cmd.CommandText = "UPDATE produccion.usba_usubasc SET usbac_kilos = '" + pesoBasculaSAP + "' WHERE usbac_usuario = '" + lblUsuario.Text + "'";
-                            cmd.ExecuteReader();
-                            estado = '1';
-                            cmdTexto = cmd.CommandText;
-                        }
-                        else
-                            labelEstadosUsuario.Text = "YA SE GUARDO LA CAJA EN SAP, DEBE COLOCAR UNA NUEVA.";
-                        break;
-
-                    case '2':
-                        labelEstadosUsuario.Text = "ESPERANDO CAJA.";
-                        break;
-
-                    case '3':
-                        if (dt.Rows.Count == 0)
-                        {
-                            totalCajas = totalCajas + 1;
-                            lblcajas.Text = totalCajas.ToString(); 
-                            cmd.CommandText = "INSERT INTO produccion.usba_usubasc (usbac_usuario, usbac_kilos) VALUES ('" + lblUsuario.Text + "','" + pesoBasculaSAP + "' )";
-                            cmdTexto = cmd.CommandText;
-                        }
-                        else
-                        {
-                            cmd.CommandText = "UPDATE produccion.usba_usubasc SET usbac_kilos = '" + pesoBasculaSAP + "' WHERE usbac_usuario = '" + lblUsuario.Text + "'";
-                            cmdTexto = cmd.CommandText;
-                        }
-                        cmd.ExecuteReader();
-                        estado = '1';
-                        break;
-                }
-                
-                string nombreArchivo = "LogsPeso_" + DateTime.Now.Year + "_" + DateTime.Now.Month + "_" + DateTime.Now.Day + ".txt";
-                if (Directory.Exists(path) == false)
-                {
-                    DirectoryInfo di = Directory.CreateDirectory(path);
-                }
-                if (File.Exists(path + nombreArchivo) == false)
-                {
-                    FileStream fs = File.Create(path + file);
-                    fs.Close();
-                }
-
-                StreamWriter Archivo = File.AppendText(path + nombreArchivo);
-                Archivo.WriteLine("Fecha: " + DateTime.Now + ", estado: " + estado + ", " + cmdTexto);
-                Archivo.Close();
-            }
-            catch (Exception ex)
-            {
-                string nombreArchivo = "LogsErrorPeso_" + DateTime.Now.Year + "_" + DateTime.Now.Month + "_" + DateTime.Now.Day + ".txt";
-                if (Directory.Exists(path) == false)
-                {
-                    DirectoryInfo di = Directory.CreateDirectory(path);
-                }
-                if (File.Exists(path + nombreArchivo) == false)
-                {
-                    FileStream fs = File.Create(path + file);
-                    fs.Close();
-                }
-
-                StreamWriter Archivo = File.AppendText(path + nombreArchivo);
-                Archivo.WriteLine("Fecha: " + DateTime.Now + ", estado: " + estado + ", " + cmdTexto + " " + ex.Message);
-                Archivo.Close();
-
-                labelEstadosUsuario.Text = ex.Message;
-            }
-            finally
-            {
-                conexionBDODBC.Close();
-            }
-        }*/
-
 
         private void GuardarPesoReferencia(object sender, EventArgs e)
         {
@@ -366,14 +202,12 @@ namespace WindowsFormsApplication1
                 else
                     labelEstadosUsuario.Text = $"Por favor verificar el número de la orden: {txt_numeroOrden.Text}";
             }
-            catch (FormatException ex)
+            catch (FormatException)
             {
                 labelEstadosUsuario.Text = $"Por favor verificar el número de la orden: {txt_numeroOrden.Text}";
                 flagOrder = false;
             }
 
-            //TODO
-            //pesoBascula = 60;
             if (flagOrder && pesoBascula > 0)
             {
                 numeroOrden = txt_numeroOrden.Text;
@@ -868,7 +702,6 @@ namespace WindowsFormsApplication1
                             }
                             else
                                 labelEstadosUsuario.Text = "Mensaje SAP: " + mensaje + ", código: " + codigo + ", id petición: " + idPeticion;
-                            //if () condicion para informale que la caja fue procesada 
 
                             break;
 
@@ -906,25 +739,10 @@ namespace WindowsFormsApplication1
         {
             try
             {
-                //public static string RemoveSpecialCharacters(this string str)
-                //{
-                //    StringBuilder sb = new StringBuilder();
-                //    foreach (char c in str)
-                //    {
-                //        if ((c >= '0' && c <= '9') || (c >= 'A' && c <= 'Z') || (c >= 'a' && c <= 'z') || c == '.' || c == '_')
-                //        {
-                //            sb.Append(c);
-                //        }
-                //    }
-                //    return sb.ToString();
-                //}
-
-                //TODO
                 //bascula de la planta
                 var a = accion.Replace("\r\n", "|").Replace("\n", "|").Replace("\r", "|");
                 //var b = a.Split(new char[] { '|' });
 
-                //TODO
                 //bascula de pruebas arduino
                 //var a = accion.Replace("\r\n", "|").Replace("\n", "|").Replace("\r", "|");
                 //var b = a.Split(new char[] { '|' });
@@ -1028,7 +846,6 @@ namespace WindowsFormsApplication1
                 a = a.Replace("kg", "|");
                 a = a.Replace("Kg", "|");
 
-                //TODO
                 var b = a.Split(new char[] { '|' });
 
                 if (b.Count() > 2)
@@ -1122,15 +939,6 @@ namespace WindowsFormsApplication1
                             }
                             else
                             {
-                                //if (pesoBasculaAnterior == pesoBascula)
-                                //{
-
-                                //    btnGuardar.Enabled = false;
-                                //    btnGuardar.Text = "Insertar/Actualizar A SAP";
-                                //    lbl_EstadosBascula.Text = "E" + estado + ", la caja anterios u la actual no pueden tener el mismo peso. ";
-                                //}
-                                //else
-                                //{
                                 btnGuardar.Focus();
                                 btnGuardar.Enabled = true;
                                 lbl_EstadosBascula.Text = "E" + estado + ", LEYENDO PESO DE LA BÁSCULA...";
@@ -1138,15 +946,9 @@ namespace WindowsFormsApplication1
                                 pictureBoxE0G.Visible = false;
                                 pictureBoxE0R.Visible = false;
                                 peso_en_sap = false;
-                                //}
+
                             }
-                            break;
-                        //var t = Task.Run(async delegate
-                        //{
-                        //    await Task.Delay(1000);
-                        //    return 500;
-                        //});
-                        //t.Wait();
+                        break;
                     }
 
                     if (auto_man == true && peso_en_sap == false)
@@ -1190,8 +992,6 @@ namespace WindowsFormsApplication1
                                     pictureBoxAmarilo.Visible = true;
                                     pictureBoxVerdemanz.Visible = true;
                                     pictureBoxVerde.Visible = true;
-                                    //guardar();
-                                    //GUARDAR_PESO_SAP(operacionWebBascula, out mensaje, out codigo, out idPeticion);
                                     FlashWindow.Flash(this, 2);
                                     contadorCicloAuto = 0;
                                     peso_en_sap = true;
@@ -1278,31 +1078,8 @@ namespace WindowsFormsApplication1
 
         private void btn_cerrarApp_Click(object sender, EventArgs e)
         {
-            //string path = @"c:\AplicacionBascula\";
-            //string file = "LogsCierre_" + DateTime.Now.Year + "_" + DateTime.Now.Month + "_" + DateTime.Now.Day + ".txt";
-            //string usuario = lblUsuario.Text;
-
             try
             {
-                //if (Directory.Exists(path))
-                //{
-                //    labelEstadosUsuario.Text = "CERRANDO APLICACIÓN";
-                //}
-                //else
-                //{
-                //    DirectoryInfo di = Directory.CreateDirectory(path);
-                //}
-
-                //if (File.Exists(path + file) == false)
-                //{
-                //    FileStream fs = File.Create(path + file);
-                //    fs.Close();
-                //}
-
-                //StreamWriter Archivo = File.AppendText(path + file);
-                //Archivo.WriteLine("Evento: cierre aplicacion, Usuario: " + usuario + ", fecha: " + DateTime.Now);
-                //Archivo.Close();
-
                 SpPuertos.Close();
                 Application.Exit();
             }
@@ -1312,19 +1089,10 @@ namespace WindowsFormsApplication1
             }
         }
 
-        private void cambioDeContraseñaToolStripMenuItem_Click(object sender, EventArgs e)
-        {
-            {
-                PERMISOS_PASS_NO_SE_USA frm = new PERMISOS_PASS_NO_SE_USA();
-                frm.Show();
-            }
-        }
-
         private void reiniciarContadorToolStripMenuItem_Click(object sender, EventArgs e)
         {
             totalCajas= 0;
             lblcajas.Text = totalCajas.ToString();
-
         }
 
         private void cargarPesoAutomáticamenteToolStripMenuItem_Click(object sender, EventArgs e)

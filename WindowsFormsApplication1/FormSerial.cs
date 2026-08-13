@@ -96,14 +96,6 @@ namespace WindowsFormsApplication1
                             labelEstadosUsuario.Text = "E3, leyendo peso de la bascula: " + pesoBascula;
                         }
                     }
-
-                //var t = Task.Run(async delegate
-                //{
-                //    await Task.Delay(1000);
-                //    return 500;
-                //});
-                //t.Wait();
-
             }
         }
 
@@ -187,26 +179,6 @@ namespace WindowsFormsApplication1
                 btnConectar.Enabled = false;
                 //btnEnviarDatos.Enabled = false;
             }
-
-            //Crea carpeta pra guardar archivos
-            /*string serial = Application.StartupPath + @"\Serial";
-
-                try
-                {
-                     if(Directory.Exists(serial))
-	                {
-	                MessageBox.Show("Carpeta existe");
-                }
-                else{
-	                MessageBox.Show("carpeta no existe");
-	                Directory.CreateDirectory(serial);
-                }
-                }
-                catch(Exception ex)
-                {
-                    
-                    }*/
-
         }
 
         private void btnConectar_Click(object sender, EventArgs e)

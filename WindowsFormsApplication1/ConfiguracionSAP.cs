@@ -1,31 +1,17 @@
 ﻿using System;
-using System.Collections.Generic;
-using System.ComponentModel;
 using System.Data;
-using System.Drawing;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
-using System.Windows.Forms;
-using System.Net;
 using System.IO;
-using System.Security.Principal;
-using System.Threading;
-using System.Data.Odbc;
+using System.Linq;
 using System.Net;
-using System.Net.NetworkInformation;
-
-
+using System.Windows.Forms;
 
 namespace WindowsFormsApplication1
 {
-
     public partial class ConfiguracionSAP : Form
     {
         public ConfiguracionSAP()
         {
             InitializeComponent();
-
         }
 
         private void FormAdmin_Load(object sender, EventArgs e)
@@ -203,16 +189,6 @@ namespace WindowsFormsApplication1
                 SAP_centro.Text = "";
                 SAP_usuarioLogin.Text = "";
                 SAP_contraseña.Text = "";
-
-                //SAP_usuarioSAP.Text = "Usuario SAP";
-                //SAP_direccionIP.Text = "192.168.60.11";
-                //SAP_operacionWeb.Text = "Guardar peso";
-                //SAP_AppPeticion.Text = "Báscula empaque";
-                //SAP_idBascula.Text = "99";
-                //SAP_centro.Text = "1100/1300";
-                //SAP_usuarioLogin.Text = "piappluser";
-                //SAP_contraseña.Text = "Inicio123*";
-
 
             }
             catch (Exception ex)

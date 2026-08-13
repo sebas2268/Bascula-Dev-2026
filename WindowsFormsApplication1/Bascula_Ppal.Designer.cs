@@ -284,7 +284,7 @@
             // 
             this.version10ToolStripMenuItem.Name = "version10ToolStripMenuItem";
             this.version10ToolStripMenuItem.Size = new System.Drawing.Size(180, 22);
-            this.version10ToolStripMenuItem.Text = "Version Dev 3.0";
+            this.version10ToolStripMenuItem.Text = "Version Dev 4.0";
             // 
             // abrirManualDeUsoToolStripMenuItem
             // 
